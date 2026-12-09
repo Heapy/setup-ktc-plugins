@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-set "ktc_version=0.3.1"
+set "ktc_version=0.3.3"
 if defined KTC_PLUGINS_BINARY goto run
 if not defined KTC_PLUGINS_BINARY_CACHE set "KTC_PLUGINS_BINARY_CACHE=%LOCALAPPDATA%\ktc-plugins\binaries"
 set "KTC_PLUGINS_BINARY=%KTC_PLUGINS_BINARY_CACHE%\%ktc_version%\windows-x64\ktc-plugins-%ktc_version%-windows-x64.exe"
@@ -14,7 +14,7 @@ if errorlevel 1 exit /b 1
 exit /b %errorlevel%
 # POWERSHELL
 $ErrorActionPreference = 'Stop'
-$sha = '8ad3e61ad86ad231291dac9eb7a255e667e4f32f7df5bae157b227ecf381a87c' # SHA_WINDOWS_X64
+$sha = 'b189887830446ae0391bf75c7f369556ec92bc93ede82d993178ead55d4fe1e7' # SHA_WINDOWS_X64
 try {
     $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
     if ($arch -ne 'AMD64') { throw "Unsupported Windows architecture: $arch" }
