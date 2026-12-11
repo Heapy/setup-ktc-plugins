@@ -3,5 +3,5 @@ plugins:
   'bcv':
     repository: 'Heapy/ktc-bcv'
     ref:
-      branch: 'main'
+      tag: 'v0.3.3'
     mode: downloaded

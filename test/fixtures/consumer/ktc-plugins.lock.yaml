@@ -2,23 +2,24 @@ schemaVersion: 1
 plugins:
   'bcv':
     repository: 'Heapy/ktc-bcv'
-    declarationSha256: '21bca3872cdfcbec792cc56b9bc145e26590ee99ed836b3378f3e5e661a8867c'
-    commit: 'e02709f8c1dd3f30bf8c3111f2c7c96d19c2f515'
+    declarationSha256: 'e684c22394ade82cf2686abc91872322e8f44c004cb52de7b06138ffac82d71b'
+    commit: '5598c94fd7a513460d089e410fac8a73317d905d'
     sourcePath: 'plugins/bcv'
     destination: 'plugins/bcv'
     mode: 'downloaded'
     pluginId: 'bcv'
-    treeSha256: '2640f80c5e1f59fd9be76576b00bd3af5cba613e3d15b4d136d12086f67fce03'
+    treeSha256: '87bbcaa0135b7fb0d35ca08a4d4af07207f623a816c4123ddd518d8d395ad142'
     producer:
       path: ktc-plugin.yaml
-      sha256: '9d8c0cb70d7e6b7bae923e9ec85b39422ad726e571aacfa1a654d7931c7e0a5b'
+      sha256: 'ca7f4efbeec691e3ca81dfcb0dc3473d6f706cbe2c936d86185b8ae181919e1f'
       plugin: 'bcv'
+      testedKtcVersions: ['0.14.1', '0.15.0']
     files:
       '.ktc-licenses/LICENSE':
         sha256: 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
         executable: false
       'module.yaml':
-        sha256: '106eb372a1d4c0a00b0be4457057ca854e1faf7be46b5aae792675a965c48084'
+        sha256: 'b5a6b56f93aca227ed896cf5fc5fd5f0dba9fd894663b70cc798d3b1a3fca64b'
         executable: false
       'plugin.yaml':
         sha256: '2a65b18f388641a9ca8b72920451e58991b21b8d8e348a0e9d337ca3242352c1'
@@ -27,7 +28,7 @@ plugins:
         sha256: 'ac8928097e3c5463f19366b7d05e83d1992db8ed1949127fe505f2e94db3e125'
         executable: false
       'src/AbiWorker.kt':
-        sha256: '14f489c437f6ccb158b685f9106b13b84988885907c66bfec4ccc640aec35e71'
+        sha256: 'a52dc91925af54fe74ce02d804017cedb4b9773385a0a3ac96db3cb89b1fb41c'
         executable: false
       'src/ApiTasks.kt':
         sha256: '5a39bb5173bcd87fb8ea14c9396f6c310fdc3d102c031e76707614677ee3f1a1'
@@ -36,16 +37,22 @@ plugins:
         sha256: 'bbaabf695678fd32323b1ef3cc728f4af4dc62f0af66800e75f1cfd3d16c3aa8'
         executable: false
       'src/BuildTasks.kt':
-        sha256: '443b165de670fce12b034fedf1d2aadc63acaf2237c1cbc6bf2803876d0fc23b'
+        sha256: 'de63f890a31c787d9cb253f0a9dd47d09974ea0a06d350a7dae35c81c9a1348a'
         executable: false
       'src/KlibApiTasks.kt':
         sha256: '505d6afa0c6f3f601f2de0e45590accde06ba2a1e8e5595caef3715cef54d32b'
         executable: false
+      'src/ProcessOutput.kt':
+        sha256: 'a742c94c0f3f3aaa2262ecc56661a284480e0f477d78e68ce28bd20a5cc1abea'
+        executable: false
       'src/Processes.kt':
-        sha256: 'd2010094d979ab7ebf898d36819c0a2b8e240d73247228910e2337c611580ce3'
+        sha256: '960068b6413f0e405f936fe9051a94c94ab17f99aa8f1f2a61a3462edf960960'
         executable: false
       'src/TargetPlan.kt':
-        sha256: 'ce440bac6be68fe4f09966c14b9513e9eae63b98b7c2965d6daf894be953a546'
+        sha256: 'a45919f2dc1b0c1a304638f4d2611389480659bcbcc558677d4b8c5859f651a0'
+        executable: false
+      'src/Workspace.kt':
+        sha256: '2dc31a872a73bba80ad91b6fb36cdafc1c8f63f8f1952c38a3648268ff8064ae'
         executable: false
       'test/ApiCheckTest.kt':
         sha256: 'c7dfc1fc0dafa3e34361a07aa19241a3435ee2e680e238c47c09be22f9718290'
@@ -53,6 +60,12 @@ plugins:
       'test/KlibApiTest.kt':
         sha256: '1b2edd5c9d275b547ad7ad36a73b73e0de49a9bdf767f5f8f913823ed91858f3'
         executable: false
+      'test/ProcessesTest.kt':
+        sha256: '598800aedf6b25dc36a8132fc9f134eaaa9b25ec2d5fa7b95120decd58d1345e'
+        executable: false
       'test/TargetPlanTest.kt':
-        sha256: '1039763534a1394f697b9a80a8288654837f4cf5617a7f19be8b63a8cbaa92b4'
+        sha256: '038cd9481b743dd3476bf0338df5aa1cfdc1f0907fe11322f91004038dbdf206'
+        executable: false
+      'test/WorkspaceTest.kt':
+        sha256: 'ce5faa63d9c4b52b6c99c5c3c0641686687a6fe16d80c5a7367c80319a3d6b06'
         executable: false

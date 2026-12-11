@@ -85,7 +85,7 @@ branches or tags. `KTC_PLUGINS_BINARY` overrides are rejected because they bypas
 
 Requires Node.js 22+, Bash, Git and curl, provided by the tested GitHub-hosted runners. Windows launchers use Windows
 PowerShell. The native installer itself needs no JVM. Intel macOS, Windows ARM64 and Alpine/musl are unsupported.
-The integration fixture uses the published ktc-plugins 0.3.3 launchers. Launchers must use its published version/checksum format;
+The integration fixture uses the published ktc-plugins 0.4.0 launchers. Launchers must use its published version/checksum format;
 checkout development templates without release pins are rejected.
 
 ## Development

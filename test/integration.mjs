@@ -25,6 +25,7 @@ try {
   })));
   const lockPath = path.join(directory, 'ktc-plugins.lock.yaml');
   const lockBefore = await readFile(lockPath, 'utf8');
+  assert.ok(lockBefore.includes("testedKtcVersions: ['0.14.1', '0.15.0']"));
   await restore(env);
   const source = path.join(directory, 'plugins/bcv/module.yaml');
   const pristine = await readFile(source, 'utf8');

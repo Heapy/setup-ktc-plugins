@@ -19,7 +19,7 @@ async function project(t) {
 test('published Unix and Windows launchers agree', async () => {
   const unix = parseWrapper(await readFile(path.join(fixture, 'ktc-plugins'), 'utf8'));
   const windows = parseWrapper(await readFile(path.join(fixture, 'ktc-plugins.bat'), 'utf8'), true);
-  assert.equal(unix.version, '0.3.3');
+  assert.equal(unix.version, '0.4.0');
   assert.equal(windows.version, unix.version);
   assert.equal(Object.keys(unix.pins).length, 3);
 });
@@ -27,7 +27,7 @@ test('published Unix and Windows launchers agree', async () => {
 test('development templates, duplicate pins and duplicate versions fail', async () => {
   const text = await readFile(path.join(fixture, 'ktc-plugins'), 'utf8');
   assert.throws(() => parseWrapper(text.replace(/sha='[a-f0-9]{64}'/, "sha='UNRELEASED'")));
-  assert.throws(() => parseWrapper(text + "\nversion='0.3.3' # VERSION\n"));
+  assert.throws(() => parseWrapper(text + "\nversion='0.4.0' # VERSION\n"));
   assert.throws(() => parseWrapper(text.replace('SHA_LINUX_X64', 'SHA_MACOS_ARM64')));
 });
 
@@ -58,18 +58,18 @@ test('cache identities isolate platforms, wrappers and lockfiles', () => {
 test('prepare exports external caches and the pinned version with spaces in the project path', async t => {
   const { directory, env } = await project(t);
   const result = await prepare(env);
-  assert.equal(result.version, '0.3.3');
+  assert.equal(result.version, '0.4.0');
   assert.ok(!result.cacheRoot.startsWith(directory));
   assert.match(await readFile(env.GITHUB_ENV, 'utf8'), /KTC_PLUGINS_BINARY_CACHE=/);
   assert.match(await readFile(env.GITHUB_OUTPUT, 'utf8'), /cache-read-only=true/);
-  assert.match(await readFile(env.GITHUB_OUTPUT, 'utf8'), /version=0\.3\.3\b/);
+  assert.match(await readFile(env.GITHUB_OUTPUT, 'utf8'), /version=0\.4\.0\b/);
 });
 
 test('wrapper version mismatch and binary override are rejected', async t => {
   const { directory, env } = await project(t);
   await assert.rejects(inspect({ ...env, KTC_PLUGINS_BINARY: '/tmp/custom' }), /bypasses/);
   const file = path.join(directory, 'ktc-plugins.bat');
-  await writeFile(file, (await readFile(file, 'utf8')).replace('ktc_version=0.3.3', 'ktc_version=0.3.2'));
+  await writeFile(file, (await readFile(file, 'utf8')).replace('ktc_version=0.4.0', 'ktc_version=0.3.2'));
   await assert.rejects(inspect(env), /different versions/);
 });
 
